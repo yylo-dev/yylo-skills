@@ -80,13 +80,32 @@ publish, deploy, mutate production, restart services, run post-deploy E2E, or
 clean worktrees without separate authority.
 
 
-Post-merge worktree cleanup requires CLI 0.2.16+ and is opt-in.
-Preflight `yy merge cleanup --help` before using it on an older installation. Controller task-workspace policy
-`cleanup.after_merge` defaults to `false`; `YYLO_WORKTREE_CLEANUP_AFTER_MERGE=true`
-or `false` overrides it. Explicit owner opt-in authorizes only eligible delivered
-worktrees. `cleanup.disposable_paths` lists exact relative dependency/build paths;
-ignored files outside those paths preserve the worktree. Preview retained worktrees
-with `yy merge cleanup TASK_ID --dry-run`; use `--apply` only with cleanup authority.
-Cleanup preserves branches and evidence, skips dirty/active/unknown worktrees and
-initialized submodules, and never changes a successful merge into a failed merge.
-Inspect the separate cleanup result; do not force removal to resolve a skip.
+### Optional cleanup after delivery
+
+Ralph stops at the queued commit. Cleanup is a separate owner operation.
+
+Preview one delivered task with `yy merge cleanup TASK_ID --dry-run`.
+Check `yy merge cleanup --help` before using newer options. When the CLI and
+controller scripts support bulk cleanup, `yy merge cleanup --all --dry-run`
+groups registered task and candidate worktrees by task. Choose exactly one
+scope. Preview is the default. Review skips, unmatched paths and estimated
+reclaimable bytes. Only with authority for that scope, replace `--dry-run`
+with `--apply`. Each task is checked again. Inspect every result, including
+partial failures. Preserve branches and evidence. Never force a skipped removal.
+
+Automatic cleanup is separate. In `.juno_task/config/task-workspace.json`,
+`cleanup.after_merge` defaults to false. `YYLO_WORKTREE_CLEANUP_AFTER_MERGE`
+overrides it with true or false. Keep `cleanup.disposable_paths` limited to
+exact disposable paths. Unknown ignored content, active tasks and uncertain
+ownership prevent removal. Cleanup failure does not undo delivery.
+
+Initialized submodules are skipped by default. With matching controller support
+and owner approval, set `cleanup.submodules.policy` to `preserve_then_remove`.
+This retains clean private top-level checkouts and Git history in a
+`yylo-preserved-*` archive under the common Git directory. Dirty, shared and
+unsupported layouts stay in place. Archives consume space and may contain
+private data. Keep the reported archive and consult `restore.json` if interrupted.
+
+With explicit approval use `yy merge cleanup TASK_ID --apply` for one task or
+`yy merge cleanup --all --apply` for the entire eligible set. Never widen a
+single-task request. On older installations omit unsupported options.

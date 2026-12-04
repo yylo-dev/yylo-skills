@@ -79,14 +79,33 @@ is not proof of marketplace acceptance or end-to-end host compatibility.
 
 ## Native delivery and compatible CLI installation
 
-Version 2.1.2 documents CLI 0.2.16's opt-in post-merge worktree cleanup.
-`cleanup.after_merge` defaults to false; `YYLO_WORKTREE_CLEANUP_AFTER_MERGE=true`
-or `false` overrides it. Review eligible retained worktrees with
-`yy merge cleanup TASK_ID --dry-run`; explicit `--apply` requires cleanup authority.
-Only declared disposable dependency/build paths may be discarded. Dirty files,
-unknown ignored content, active ownership and initialized submodules preserve the
-worktree. Cleanup outcomes are separate from successful Git and Ledger delivery.
-Older installed CLIs must be upgraded before these commands are used.
+Single-task cleanup arrived in CLI 0.2.16. Bulk cleanup and archive support require newer matching scripts.
+
+Preview one delivered task with `yy merge cleanup TASK_ID --dry-run`.
+Check `yy merge cleanup --help` before using newer options. When the CLI and
+controller scripts support bulk cleanup, `yy merge cleanup --all --dry-run`
+groups registered task and candidate worktrees by task. Choose exactly one
+scope. Preview is the default. Review skips, unmatched paths and estimated
+reclaimable bytes. Only with authority for that scope, replace `--dry-run`
+with `--apply`. Each task is checked again. Inspect every result, including
+partial failures. Preserve branches and evidence. Never force a skipped removal.
+
+Automatic cleanup is separate. In `.juno_task/config/task-workspace.json`,
+`cleanup.after_merge` defaults to false. `YYLO_WORKTREE_CLEANUP_AFTER_MERGE`
+overrides it with true or false. Keep `cleanup.disposable_paths` limited to
+exact disposable paths. Unknown ignored content, active tasks and uncertain
+ownership prevent removal. Cleanup failure does not undo delivery.
+
+Initialized submodules are skipped by default. With matching controller support
+and owner approval, set `cleanup.submodules.policy` to `preserve_then_remove`.
+This retains clean private top-level checkouts and Git history in a
+`yylo-preserved-*` archive under the common Git directory. Dirty, shared and
+unsupported layouts stay in place. Archives consume space and may contain
+private data. Keep the reported archive and consult `restore.json` if interrupted.
+
+With explicit approval use `yy merge cleanup TASK_ID --apply` for one task or
+`yy merge cleanup --all --apply` for the entire eligible set. Never widen a
+single-task request. On older installations omit unsupported options.
 
 Version 2.1.1 extends the existing `benchmark-yylo` skill with frozen project/task
 checklists, evidence-based judgments, deterministic loss and reusable examples.

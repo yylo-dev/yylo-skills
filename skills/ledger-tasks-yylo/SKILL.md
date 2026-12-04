@@ -154,17 +154,33 @@ Declare dependencies and relations directly in task body text:
 
 These are parsed automatically when the task is created/updated.
 
-### Delivered task worktree cleanup (CLI 0.2.16+)
+### Delivered task worktree cleanup
 
-Preflight `yy merge cleanup --help` before using this surface on an older CLI.
-Preview one delivered task with `yy merge cleanup TASK_ID --dry-run`; `--apply`
-requires owner cleanup authority. For automatic cleanup, explicit owner opt-in
-sets `cleanup.after_merge: true` in the controller task-workspace policy;
-`YYLO_WORKTREE_CLEANUP_AFTER_MERGE=true|false` overrides it. The default is off.
-Declare only disposable dependency/build directories in `cleanup.disposable_paths`.
-Unknown ignored files, dirty work, active ownership and initialized submodules
-preserve the worktree. Inspect cleanup separately from Git/Ledger delivery and
-preserve skipped paths; never force deletion to turn a skip into success.
+Preview one delivered task with `yy merge cleanup TASK_ID --dry-run`.
+Check `yy merge cleanup --help` before using newer options. When the CLI and
+controller scripts support bulk cleanup, `yy merge cleanup --all --dry-run`
+groups registered task and candidate worktrees by task. Choose exactly one
+scope. Preview is the default. Review skips, unmatched paths and estimated
+reclaimable bytes. Only with authority for that scope, replace `--dry-run`
+with `--apply`. Each task is checked again. Inspect every result, including
+partial failures. Preserve branches and evidence. Never force a skipped removal.
+
+Automatic cleanup is separate. In `.juno_task/config/task-workspace.json`,
+`cleanup.after_merge` defaults to false. `YYLO_WORKTREE_CLEANUP_AFTER_MERGE`
+overrides it with true or false. Keep `cleanup.disposable_paths` limited to
+exact disposable paths. Unknown ignored content, active tasks and uncertain
+ownership prevent removal. Cleanup failure does not undo delivery.
+
+Initialized submodules are skipped by default. With matching controller support
+and owner approval, set `cleanup.submodules.policy` to `preserve_then_remove`.
+This retains clean private top-level checkouts and Git history in a
+`yylo-preserved-*` archive under the common Git directory. Dirty, shared and
+unsupported layouts stay in place. Archives consume space and may contain
+private data. Keep the reported archive and consult `restore.json` if interrupted.
+
+With explicit approval use `yy merge cleanup TASK_ID --apply` for one task or
+`yy merge cleanup --all --apply` for the entire eligible set. Never widen a
+single-task request. On older installations omit unsupported options.
 
 ### Merge (Multi-Directory Consolidation)
 
