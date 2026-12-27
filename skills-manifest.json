@@ -1,66 +1,12 @@
 {
   "schemaVersion": 1,
   "packageId": "yylo-skills",
-  "sourceVersion": "2.1.3",
+  "sourceVersion": "3.0.0",
   "additionalSkills": "reject",
   "skills": {
-    "artifact-yylo": {
-      "contractVersion": 1,
-      "semantics": "complete-request",
-      "placeholders": {
-        "$ARGUMENTS": 1
-      }
-    },
-    "benchmark-yylo": {
-      "contractVersion": 1,
-      "semantics": "complete-request",
-      "placeholders": {
-        "$ARGUMENTS": 1
-      }
-    },
-    "ledger-tasks-yylo": {
-      "contractVersion": 1,
-      "semantics": "complete-request",
-      "placeholders": {
-        "$ARGUMENTS": 1
-      }
-    },
-    "plan-ledger-tasks-yylo": {
-      "contractVersion": 1,
-      "semantics": "complete-request",
-      "placeholders": {
-        "$ARGUMENTS": 1
-      }
-    },
-    "ralph-loop-yylo": {
-      "contractVersion": 1,
-      "semantics": "complete-assigned-request",
-      "placeholders": {
-        "$ARGUMENTS": 1
-      }
-    },
-    "understand-project-yylo": {
-      "contractVersion": 1,
-      "semantics": "structured-main-task-constraints-and-complete-request",
-      "placeholders": {
-        "$1": 1,
-        "$2": 1,
-        "$ARGUMENTS": 1
-      }
-    },
-    "wiki-yylo": {
-      "contractVersion": 1,
-      "semantics": "complete-request",
-      "placeholders": {
-        "$ARGUMENTS": 1
-      }
-    },
-    "workflow-yylo": {
-      "contractVersion": 1,
-      "semantics": "complete-request",
-      "placeholders": {
-        "$ARGUMENTS": 1
-      }
-    }
+    "yylo-v3-workflow": { "contractVersion": 1, "semantics": "complete-request", "placeholders": {} },
+    "yylo-ledger-v1": { "contractVersion": 1, "semantics": "complete-request", "placeholders": {} },
+    "yylo-flow": { "contractVersion": 1, "semantics": "complete-request", "placeholders": {} },
+    "yylo-v2-to-v3-migration": { "contractVersion": 1, "semantics": "complete-request", "placeholders": {} }
   }
 }
